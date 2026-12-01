@@ -22,7 +22,17 @@
 #
 # Initial ArchiMate 3.2 entries were taken from archimate_ontology at commit
 # 083cf53 (2026-11-04). Labels only: no specification text is copied here.
-# 4.0 scheme membership is still to be added by the 4.0 implementers.
+# The ArchiMate 4.0 generic elements and the am: names for the 3.2 generic
+# concepts were added from archimate_ontology v3 (12bce0e, 2026-11-30). The
+# rest of the 4.0 scheme, and the jw: and km4: 4.0 mappings, are still to be
+# added by the 4.0 implementers.
+#
+# jw: mappings are re-expressed from archimate-rdf's archimate-alignments.ttl
+# (0.4.0-concept, commit b9eb781), which maps jw: terms directly to am: terms.
+# Each was routed through the spec: concept its am: term maps to: exactMatch
+# when both mappings are exact, closeMatch otherwise. Not carried over:
+# jw:isDirected -> am:isDirected, because there is no spec: concept for the
+# association's direction attribute yet.
 #
 # Versions: a concept is in the 3.2 scheme, the 4.0 scheme, or both. When a
 # concept's meaning changes between versions (e.g. 3.2 BusinessProcess vs the
@@ -36,7 +46,8 @@
 # A concept with no mapping to an ontology is a gap until resolved (#6).
 #
 # Version coverage of the participating ontologies:
-#   am:   archimate_ontology  - 3.2
+#   am:   archimate_ontology  - 3.2, with abstract ArchiMate 4 compatibility
+#                               classes for the generic elements (v3, RDF 1.2)
 #   jw:   archimate-rdf       - 4.0 core + 3.2 compatibility profile
 #   km3:  Linked.Archi        - 3.1/3.2
 #   km4:  Linked.Archi        - 4.0
@@ -59,6 +70,7 @@ spec:ArchiMate40 a skos:ConceptScheme ;
 spec:Model a skos:Concept ;
     skos:prefLabel "Model"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:closeMatch jw:Model ;
     skos:exactMatch am:Model .
 
 spec:Concept a skos:Concept ;
@@ -74,24 +86,24 @@ spec:Element a skos:Concept ;
 spec:Identifier a skos:Concept ;
     skos:prefLabel "Identifier"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
-    skos:closeMatch am:identifier ;
+    skos:closeMatch am:identifier , jw:identifier ;
     skos:editorialNote "am: and jw: model the identifier as a datatype property, not a class."@en .
 
 spec:Relationship a skos:Concept ;
     skos:prefLabel "Relationship"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:closeMatch am:Relationship , jw:Relationship ;
-    skos:editorialNote "Relationship representation diverges between the ontologies (direct predicates / RDF-star vs relationships as resources); see the conformance tests (#7)."@en .
+    skos:editorialNote "Relationship representation diverges between the ontologies: am: asserts a triple with a typed predicate and names it with an RDF 1.2 reifier (rdf:reifies) that carries the relationship's identity and properties; jw: represents each relationship as a resource. See the conformance tests (#7)."@en .
 
 spec:RelationshipConnector a skos:Concept ;
     skos:prefLabel "Relationship Connector"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:RelationshipConnector .
+    skos:exactMatch am:RelationshipConnector , jw:RelationshipConnector .
 
 spec:Layer a skos:Concept ;
     skos:prefLabel "Layer"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
-    skos:closeMatch am:Layer ;
+    skos:closeMatch am:Layer , jw:Layer ;
     skos:editorialNote "am: models a layer as a class of elements (e.g. BusinessProcess is a subclass of BusinessLayer); jw: models layers as individuals of jw:Layer. See #6."@en .
 
 spec:Aspect a skos:Concept ;
@@ -103,11 +115,12 @@ spec:Aspect a skos:Concept ;
 spec:CompositeElement a skos:Concept ;
     skos:prefLabel "Composite Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:CompositeElement .
+    skos:exactMatch am:CompositeElement , jw:CompositeElement .
 
 spec:View a skos:Concept ;
     skos:prefLabel "View"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:closeMatch jw:View ;
     skos:exactMatch am:ArchiMateView .
 
 spec:Viewpoint a skos:Concept ;
@@ -137,8 +150,10 @@ spec:InternalActiveStructureElement a skos:Concept ;
 
 spec:ExternalActiveStructureElement a skos:Concept ;
     skos:prefLabel "External Active Structure Element"@en ;
-    skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ExternalActiveStructure .
+    skos:altLabel "Interface"@en ;
+    skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch am:ExternalActiveStructure , am:Interface ;
+    skos:editorialNote "Called an interface in 3.2, and the Interface element in 4.0. am: declares am:Interface and am:ExternalActiveStructure equivalent."@en .
 
 spec:BehaviorElement a skos:Concept ;
     skos:prefLabel "Behavior Element"@en ;
@@ -153,13 +168,17 @@ spec:InternalBehaviorElement a skos:Concept ;
 
 spec:ExternalBehaviorElement a skos:Concept ;
     skos:prefLabel "External Behavior Element"@en ;
-    skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ExternalBehavior .
+    skos:altLabel "Service"@en ;
+    skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch am:ExternalBehavior , am:Service ;
+    skos:editorialNote "Called a service in 3.2, and the Service element in 4.0. am: declares am:Service and am:ExternalBehavior equivalent."@en .
 
 spec:CollectiveBehaviorElement a skos:Concept ;
     skos:prefLabel "Collective Behavior Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:CollectiveBehavior .
+    skos:altLabel "Interaction"@en ;
+    skos:exactMatch am:CollectiveBehavior , am:Interaction ;
+    skos:editorialNote "Called an interaction in 3.2. am: declares am:Interaction and am:CollectiveBehavior equivalent. ArchiMate 4.0 has no interaction element."@en .
 
 spec:PassiveStructureElement a skos:Concept ;
     skos:prefLabel "Passive Structure Element"@en ;
@@ -214,321 +233,359 @@ spec:ImplementationAndMigrationLayer a skos:Concept ;
 spec:Capability a skos:Concept ;
     skos:prefLabel "Capability"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Capability .
+    skos:exactMatch am:Capability , jw:Capability .
 
 spec:CourseOfAction a skos:Concept ;
     skos:prefLabel "Course of Action"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:CourseOfAction .
+    skos:exactMatch am:CourseOfAction , jw:CourseOfAction .
 
 spec:Resource a skos:Concept ;
     skos:prefLabel "Resource"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Resource .
+    skos:exactMatch am:Resource , jw:Resource .
 
 spec:ValueStream a skos:Concept ;
     skos:prefLabel "Value Stream"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ValueStream .
+    skos:exactMatch am:ValueStream , jw:ValueStream .
 
 # Business Elements
 
 spec:BusinessActor a skos:Concept ;
     skos:prefLabel "Business Actor"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessActor .
+    skos:exactMatch am:BusinessActor , jw:BusinessActor .
 
 spec:BusinessCollaboration a skos:Concept ;
     skos:prefLabel "Business Collaboration"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessCollaboration .
+    skos:exactMatch am:BusinessCollaboration , jw:BusinessCollaboration .
 
 spec:BusinessEvent a skos:Concept ;
     skos:prefLabel "Business Event"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessEvent .
+    skos:exactMatch am:BusinessEvent , jw:BusinessEvent .
 
 spec:BusinessFunction a skos:Concept ;
     skos:prefLabel "Business Function"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessFunction .
+    skos:exactMatch am:BusinessFunction , jw:BusinessFunction .
 
 spec:BusinessInteraction a skos:Concept ;
     skos:prefLabel "Business Interaction"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessInteraction .
+    skos:exactMatch am:BusinessInteraction , jw:BusinessInteraction .
 
 spec:BusinessInterface a skos:Concept ;
     skos:prefLabel "Business Interface"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessInterface .
+    skos:exactMatch am:BusinessInterface , jw:BusinessInterface .
 
 spec:BusinessObject a skos:Concept ;
     skos:prefLabel "Business Object"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessObject .
+    skos:exactMatch am:BusinessObject , jw:BusinessObject .
 
 spec:BusinessProcess a skos:Concept ;
     skos:prefLabel "Business Process"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessProcess .
+    skos:exactMatch am:BusinessProcess , jw:BusinessProcess .
 
 spec:BusinessRole a skos:Concept ;
     skos:prefLabel "Business Role"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessRole .
+    skos:exactMatch am:BusinessRole , jw:BusinessRole .
 
 spec:BusinessService a skos:Concept ;
     skos:prefLabel "Business Service"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:BusinessService .
+    skos:exactMatch am:BusinessService , jw:BusinessService .
 
 spec:Contract a skos:Concept ;
     skos:prefLabel "Contract"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Contract .
+    skos:exactMatch am:Contract , jw:Contract .
 
 spec:Product a skos:Concept ;
     skos:prefLabel "Product"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Product .
+    skos:exactMatch am:Product , jw:Product .
 
 spec:Representation a skos:Concept ;
     skos:prefLabel "Representation"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Representation .
+    skos:exactMatch am:Representation , jw:Representation .
 
 # Application Elements
 
 spec:ApplicationCollaboration a skos:Concept ;
     skos:prefLabel "Application Collaboration"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationCollaboration .
+    skos:exactMatch am:ApplicationCollaboration , jw:ApplicationCollaboration .
 
 spec:ApplicationComponent a skos:Concept ;
     skos:prefLabel "Application Component"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationComponent .
+    skos:exactMatch am:ApplicationComponent , jw:ApplicationComponent .
 
 spec:ApplicationEvent a skos:Concept ;
     skos:prefLabel "Application Event"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationEvent .
+    skos:exactMatch am:ApplicationEvent , jw:ApplicationEvent .
 
 spec:ApplicationFunction a skos:Concept ;
     skos:prefLabel "Application Function"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationFunction .
+    skos:exactMatch am:ApplicationFunction , jw:ApplicationFunction .
 
 spec:ApplicationInteraction a skos:Concept ;
     skos:prefLabel "Application Interaction"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationInteraction .
+    skos:exactMatch am:ApplicationInteraction , jw:ApplicationInteraction .
 
 spec:ApplicationInterface a skos:Concept ;
     skos:prefLabel "Application Interface"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationInterface .
+    skos:exactMatch am:ApplicationInterface , jw:ApplicationInterface .
 
 spec:ApplicationProcess a skos:Concept ;
     skos:prefLabel "Application Process"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationProcess .
+    skos:exactMatch am:ApplicationProcess , jw:ApplicationProcess .
 
 spec:ApplicationService a skos:Concept ;
     skos:prefLabel "Application Service"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ApplicationService .
+    skos:exactMatch am:ApplicationService , jw:ApplicationService .
 
 spec:DataObject a skos:Concept ;
     skos:prefLabel "Data Object"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:DataObject .
+    skos:exactMatch am:DataObject , jw:DataObject .
 
 # Technology Elements
 
 spec:Artifact a skos:Concept ;
     skos:prefLabel "Artifact"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Artifact .
+    skos:exactMatch am:Artifact , jw:Artifact .
 
 spec:CommunicationNetwork a skos:Concept ;
     skos:prefLabel "Communication Network"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:CommunicationNetwork .
+    skos:exactMatch am:CommunicationNetwork , jw:CommunicationNetwork .
 
 spec:Device a skos:Concept ;
     skos:prefLabel "Device"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Device .
+    skos:exactMatch am:Device , jw:Device .
 
 spec:Node a skos:Concept ;
     skos:prefLabel "Node"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Node .
+    skos:exactMatch am:Node , jw:Node .
 
 spec:Path a skos:Concept ;
     skos:prefLabel "Path"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Path .
+    skos:exactMatch am:Path , jw:Path .
 
 spec:SystemSoftware a skos:Concept ;
     skos:prefLabel "System Software"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:SystemSoftware .
+    skos:exactMatch am:SystemSoftware , jw:SystemSoftware .
 
 spec:TechnologyCollaboration a skos:Concept ;
     skos:prefLabel "Technology Collaboration"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:TechnologyCollaboration .
+    skos:exactMatch am:TechnologyCollaboration , jw:TechnologyCollaboration .
 
 spec:TechnologyEvent a skos:Concept ;
     skos:prefLabel "Technology Event"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:TechnologyEvent .
+    skos:exactMatch am:TechnologyEvent , jw:TechnologyEvent .
 
 spec:TechnologyFunction a skos:Concept ;
     skos:prefLabel "Technology Function"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:TechnologyFunction .
+    skos:exactMatch am:TechnologyFunction , jw:TechnologyFunction .
 
 spec:TechnologyInteraction a skos:Concept ;
     skos:prefLabel "Technology Interaction"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:TechnologyInteraction .
+    skos:exactMatch am:TechnologyInteraction , jw:TechnologyInteraction .
 
 spec:TechnologyInterface a skos:Concept ;
     skos:prefLabel "Technology Interface"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:TechnologyInterface .
+    skos:exactMatch am:TechnologyInterface , jw:TechnologyInterface .
 
 spec:TechnologyProcess a skos:Concept ;
     skos:prefLabel "Technology Process"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:TechnologyProcess .
+    skos:exactMatch am:TechnologyProcess , jw:TechnologyProcess .
 
 spec:TechnologyService a skos:Concept ;
     skos:prefLabel "Technology Service"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:TechnologyService .
+    skos:exactMatch am:TechnologyService , jw:TechnologyService .
 
 # Physical Elements
 
 spec:DistributionNetwork a skos:Concept ;
     skos:prefLabel "Distribution Network"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:DistributionNetwork .
+    skos:exactMatch am:DistributionNetwork , jw:DistributionNetwork .
 
 spec:Equipment a skos:Concept ;
     skos:prefLabel "Equipment"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Equipment .
+    skos:exactMatch am:Equipment , jw:Equipment .
 
 spec:Facility a skos:Concept ;
     skos:prefLabel "Facility"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Facility .
+    skos:exactMatch am:Facility , jw:Facility .
 
 spec:Material a skos:Concept ;
     skos:prefLabel "Material"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Material .
+    skos:exactMatch am:Material , jw:Material .
 
 # Implementation and Migration Elements
 
 spec:Deliverable a skos:Concept ;
     skos:prefLabel "Deliverable"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Deliverable .
+    skos:exactMatch am:Deliverable , jw:Deliverable .
 
 spec:Gap a skos:Concept ;
     skos:prefLabel "Gap"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Gap .
+    skos:exactMatch am:Gap , jw:Gap .
 
 spec:ImplementationEvent a skos:Concept ;
     skos:prefLabel "Implementation Event"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:ImplementationEvent .
+    skos:exactMatch am:ImplementationEvent , jw:ImplementationEvent .
 
 spec:Plateau a skos:Concept ;
     skos:prefLabel "Plateau"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Plateau .
+    skos:exactMatch am:Plateau , jw:Plateau .
 
 spec:WorkPackage a skos:Concept ;
     skos:prefLabel "Work Package"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:WorkPackage .
+    skos:exactMatch am:WorkPackage , jw:WorkPackage .
 
 # Motivation Elements
 
 spec:Assessment a skos:Concept ;
     skos:prefLabel "Assessment"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Assessment .
+    skos:exactMatch am:Assessment , jw:Assessment .
 
 spec:Constraint a skos:Concept ;
     skos:prefLabel "Constraint"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Constraint .
+    skos:exactMatch am:Constraint , jw:Constraint .
 
 spec:Driver a skos:Concept ;
     skos:prefLabel "Driver"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Driver .
+    skos:exactMatch am:Driver , jw:Driver .
 
 spec:Goal a skos:Concept ;
     skos:prefLabel "Goal"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Goal .
+    skos:exactMatch am:Goal , jw:Goal .
 
 spec:Meaning a skos:Concept ;
     skos:prefLabel "Meaning"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Meaning .
+    skos:exactMatch am:Meaning , jw:Meaning .
 
 spec:Outcome a skos:Concept ;
     skos:prefLabel "Outcome"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Outcome .
+    skos:exactMatch am:Outcome , jw:Outcome .
 
 spec:Principle a skos:Concept ;
     skos:prefLabel "Principle"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Principle .
+    skos:exactMatch am:Principle , jw:Principle .
 
 spec:Requirement a skos:Concept ;
     skos:prefLabel "Requirement"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Requirement .
+    skos:exactMatch am:Requirement , jw:Requirement .
 
 spec:Stakeholder a skos:Concept ;
     skos:prefLabel "Stakeholder"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Stakeholder .
+    skos:exactMatch am:Stakeholder , jw:Stakeholder .
 
 spec:Value a skos:Concept ;
     skos:prefLabel "Value"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Value .
+    skos:exactMatch am:Value , jw:Value .
 
 # Composite Elements
 
 spec:Grouping a skos:Concept ;
     skos:prefLabel "Grouping"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Grouping .
+    skos:exactMatch am:Grouping , jw:Grouping .
 
 spec:Location a skos:Concept ;
     skos:prefLabel "Location"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Location .
+    skos:exactMatch am:Location , jw:Location .
+
+
+## Generic Elements (ArchiMate 3.2 and 4.0)
+# The generic elements of the 3.2 metamodel (Figures 4 and 12), which the layer
+# elements specialize. ArchiMate 4.0 makes them its concrete elements and drops
+# the layer variants, so the same concepts are in both schemes; only their
+# status changes (abstract in 3.2, concrete in 4.0). am: declares each as an
+# abstract class above the 3.2 layer elements under the same name.
+#
+# Service, Interface and Interaction are not repeated here: they are the
+# alternative labels of the External Behavior Element, External Active
+# Structure Element and Collective Behavior Element above.
+
+spec:Process a skos:Concept ;
+    skos:prefLabel "Process"@en ;
+    skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch am:Process .
+
+spec:Function a skos:Concept ;
+    skos:prefLabel "Function"@en ;
+    skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch am:Function .
+
+spec:Event a skos:Concept ;
+    skos:prefLabel "Event"@en ;
+    skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch am:Event .
+
+spec:Collaboration a skos:Concept ;
+    skos:prefLabel "Collaboration"@en ;
+    skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch am:Collaboration .
+
+spec:Role a skos:Concept ;
+    skos:prefLabel "Role"@en ;
+    skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch am:Role .
 
 
 ## Relationships (ArchiMate 3.2)
-# closeMatch throughout: am: represents relationships as object properties, so
-# the concept matches but the representation differs. See the note on spec:Relationship.
+# closeMatch throughout: am: represents a relationship as a triple with a typed
+# predicate, named by an RDF 1.2 reifier, and jw: as a resource, so the concept
+# matches but the representation differs. See the note on spec:Relationship.
 
 # Relationship categories
 
@@ -557,64 +614,64 @@ spec:OtherRelationship a skos:Concept ;
 spec:CompositionRelationship a skos:Concept ;
     skos:prefLabel "Composition Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:composition .
+    skos:closeMatch am:composition , jw:composes .
 
 spec:AggregationRelationship a skos:Concept ;
     skos:prefLabel "Aggregation Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:aggregation .
+    skos:closeMatch am:aggregation , jw:aggregates .
 
 spec:AssignmentRelationship a skos:Concept ;
     skos:prefLabel "Assignment Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:assignment .
+    skos:closeMatch am:assignment , jw:assignedTo .
 
 spec:RealizationRelationship a skos:Concept ;
     skos:prefLabel "Realization Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:realization .
+    skos:closeMatch am:realization , jw:realizes .
 
 spec:ServingRelationship a skos:Concept ;
     skos:prefLabel "Serving Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:serving .
+    skos:closeMatch am:serving , jw:serves .
 
 spec:AccessRelationship a skos:Concept ;
     skos:prefLabel "Access Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:access .
+    skos:closeMatch am:access , jw:accesses .
 
 spec:InfluenceRelationship a skos:Concept ;
     skos:prefLabel "Influence Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:influence .
+    skos:closeMatch am:influence , jw:influences .
 
 spec:TriggeringRelationship a skos:Concept ;
     skos:prefLabel "Triggering Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:triggering .
+    skos:closeMatch am:triggering , jw:triggers .
 
 spec:FlowRelationship a skos:Concept ;
     skos:prefLabel "Flow Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:flow .
+    skos:closeMatch am:flow , jw:flowsTo .
 
 spec:SpecializationRelationship a skos:Concept ;
     skos:prefLabel "Specialization Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:specialization .
+    skos:closeMatch am:specialization , jw:specializes .
 
 spec:AssociationRelationship a skos:Concept ;
     skos:prefLabel "Association Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:closeMatch am:association .
+    skos:closeMatch am:association , jw:associatedWith .
 
 # Junctions
 
 spec:Junction a skos:Concept ;
     skos:prefLabel "Junction"@en ;
     skos:inScheme spec:ArchiMate32 ;
-    skos:exactMatch am:Junction .
+    skos:exactMatch am:Junction , jw:Junction .
 
 spec:AndJunction a skos:Concept ;
     skos:prefLabel "And Junction"@en ;
@@ -633,5 +690,5 @@ spec:OrJunction a skos:Concept ;
 #   am:ArchiMate, am:Domain, am:CoreDomain, am:StrategyDomain,
 #   am:MotivationDomain, am:ImplementationAndMigrationDomain,
 #   am:StructureAspect, am:GenericComposite, am:LayerComposite,
-#   am:CoreLayer, am:ExtendedLayer, am:Attribute
+#   am:CoreLayer, am:ExtendedLayer, am:Attribute, am:Referenceable
 # ---------------------------------------------------------------------------
