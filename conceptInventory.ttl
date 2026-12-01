@@ -2,8 +2,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix am:      <https://purl.org/archimate#> .
 @prefix jw:      <https://w3id.org/archimate#> .
-@prefix km3:     <https://meta.linked.archi/archimate3/> .
-@prefix km4:     <https://meta.linked.archi/archimate4/> .
+@prefix km3:     <https://meta.linked.archi/archimate3/onto#> .
+@prefix km4:     <https://meta.linked.archi/archimate4/onto#> .
+@prefix kmc:     <https://meta.linked.archi/core#> .
 
 # Non-resolving URN for now, until the group agrees on a permanent,
 # community-owned namespace (see #4 and discussion #8).
@@ -57,6 +58,7 @@
 #   jw:   archimate-rdf       - 4.0 core + 3.2 compatibility profile
 #   km3:  Linked.Archi        - 3.1/3.2
 #   km4:  Linked.Archi        - 4.0
+#   kmc:  Linked.Archi core   - notation-neutral concepts shared by km3: and km4:
 # ---------------------------------------------------------------------------
 
 spec:ArchiMate32 a skos:ConceptScheme ;
@@ -82,12 +84,16 @@ spec:Model a skos:Concept ;
 spec:Concept a skos:Concept ;
     skos:prefLabel "Concept"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
-    skos:exactMatch am:Concept , jw:Concept , km3:Concept , km4:Concept .
+    skos:exactMatch am:Concept , jw:Concept ;
+    skos:broadMatch kmc:ModelConcept ;
+    skos:editorialNote "Linked.Archi has no ArchiMate-specific Concept class; kmc:ModelConcept is the notation-neutral base of all model concepts. To be confirmed by Linked.Archi (#5)."@en .
 
 spec:Element a skos:Concept ;
     skos:prefLabel "Element"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
-    skos:exactMatch am:Element , jw:Element , km3:Element , km4:Element .
+    skos:exactMatch am:Element , jw:Element ;
+    skos:broadMatch kmc:Element ;
+    skos:editorialNote "Linked.Archi's ArchiMate element types specialize the notation-neutral kmc:Element directly. To be confirmed by Linked.Archi (#5)."@en .
 
 spec:Identifier a skos:Concept ;
     skos:prefLabel "Identifier"@en ;
@@ -211,7 +217,8 @@ spec:MotivationElement a skos:Concept ;
 
 
 ## Layers
-# All layer mappings are closeMatch: see the note on spec:Layer.
+# All am: layer mappings are closeMatch: see the note on spec:Layer. jw: layer
+# mappings are exactMatch, because jw: layers are individuals of jw:Layer.
 
 spec:StrategyLayer a skos:Concept ;
     skos:prefLabel "Strategy Layer"@en ;
