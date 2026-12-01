@@ -34,6 +34,12 @@
 # jw:isDirected -> am:isDirected, because there is no spec: concept for the
 # association's direction attribute yet.
 #
+# The remaining jw: gaps were added by Jan Willem (archimate-rdf 0.5.0-concept,
+# commit a9af4de): same-named terms as exactMatch, ImplementationAndMigrationLayer
+# to jw:ImplementationLayer, Viewpoint as closeMatch to the property jw:viewpoint,
+# and the generic metamodel concepts that 0.5.0 adds (Aspect, internal/external
+# active structure and behavior, collective behavior, Property).
+#
 # Versions: a concept is in the 3.2 scheme, the 4.0 scheme, or both. When a
 # concept's meaning changes between versions (e.g. 3.2 BusinessProcess vs the
 # layer-generic 4.0 Process), it gets a separate concept rather than being
@@ -109,6 +115,7 @@ spec:Layer a skos:Concept ;
 spec:Aspect a skos:Concept ;
     skos:prefLabel "Aspect"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:Aspect ;
     skos:closeMatch am:Aspect ;
     skos:editorialNote "am: uses aspects as element categories (superclasses of element types)."@en .
 
@@ -126,11 +133,13 @@ spec:View a skos:Concept ;
 spec:Viewpoint a skos:Concept ;
     skos:prefLabel "Viewpoint"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:closeMatch jw:viewpoint ;
     skos:exactMatch am:ArchiMateViewpoint .
 
 spec:Property a skos:Concept ;
     skos:prefLabel "Property"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:Property ;
     skos:exactMatch am:Property .
 
 
@@ -141,41 +150,48 @@ spec:Property a skos:Concept ;
 spec:ActiveStructureElement a skos:Concept ;
     skos:prefLabel "Active Structure Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:ActiveStructureElement ;
     skos:exactMatch am:ActiveStructure .
 
 spec:InternalActiveStructureElement a skos:Concept ;
     skos:prefLabel "Internal Active Structure Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:InternalActiveStructureElement ;
     skos:exactMatch am:InternalActiveStructure .
 
 spec:ExternalActiveStructureElement a skos:Concept ;
     skos:prefLabel "External Active Structure Element"@en ;
     skos:altLabel "Interface"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:ExternalActiveStructureElement ;
     skos:exactMatch am:ExternalActiveStructure , am:Interface ;
     skos:editorialNote "Called an interface in 3.2, and the Interface element in 4.0. am: declares am:Interface and am:ExternalActiveStructure equivalent."@en .
 
 spec:BehaviorElement a skos:Concept ;
     skos:prefLabel "Behavior Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:BehaviorElement ;
     skos:closeMatch am:BehaviorAspect ;
     skos:editorialNote "am: declares this as an aspect."@en .
 
 spec:InternalBehaviorElement a skos:Concept ;
     skos:prefLabel "Internal Behavior Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:InternalBehaviorElement ;
     skos:exactMatch am:InternalBehavior .
 
 spec:ExternalBehaviorElement a skos:Concept ;
     skos:prefLabel "External Behavior Element"@en ;
     skos:altLabel "Service"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:ExternalBehaviorElement ;
     skos:exactMatch am:ExternalBehavior , am:Service ;
     skos:editorialNote "Called a service in 3.2, and the Service element in 4.0. am: declares am:Service and am:ExternalBehavior equivalent."@en .
 
 spec:CollectiveBehaviorElement a skos:Concept ;
     skos:prefLabel "Collective Behavior Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:CollectiveBehaviorElement ;
     skos:altLabel "Interaction"@en ;
     skos:exactMatch am:CollectiveBehavior , am:Interaction ;
     skos:editorialNote "Called an interaction in 3.2. am: declares am:Interaction and am:CollectiveBehavior equivalent. ArchiMate 4.0 has no interaction element."@en .
@@ -183,11 +199,13 @@ spec:CollectiveBehaviorElement a skos:Concept ;
 spec:PassiveStructureElement a skos:Concept ;
     skos:prefLabel "Passive Structure Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:PassiveStructureElement ;
     skos:exactMatch am:PassiveStructure .
 
 spec:MotivationElement a skos:Concept ;
     skos:prefLabel "Motivation Element"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:MotivationElement ;
     skos:closeMatch am:MotivationAspect ;
     skos:editorialNote "am: declares this as an aspect."@en .
 
@@ -198,31 +216,37 @@ spec:MotivationElement a skos:Concept ;
 spec:StrategyLayer a skos:Concept ;
     skos:prefLabel "Strategy Layer"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:StrategyLayer ;
     skos:closeMatch am:StrategyLayer .
 
 spec:BusinessLayer a skos:Concept ;
     skos:prefLabel "Business Layer"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:BusinessLayer ;
     skos:closeMatch am:BusinessLayer .
 
 spec:ApplicationLayer a skos:Concept ;
     skos:prefLabel "Application Layer"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:ApplicationLayer ;
     skos:closeMatch am:ApplicationLayer .
 
 spec:TechnologyLayer a skos:Concept ;
     skos:prefLabel "Technology Layer"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:TechnologyLayer ;
     skos:closeMatch am:TechnologyLayer .
 
 spec:PhysicalLayer a skos:Concept ;
     skos:prefLabel "Physical Layer"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:PhysicalLayer ;
     skos:closeMatch am:PhysicalLayer .
 
 spec:ImplementationAndMigrationLayer a skos:Concept ;
     skos:prefLabel "Implementation and Migration Layer"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:ImplementationLayer ;
     skos:closeMatch am:ImplementationAndMigrationLayer .
 
 
@@ -559,26 +583,31 @@ spec:Location a skos:Concept ;
 spec:Process a skos:Concept ;
     skos:prefLabel "Process"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:Process ;
     skos:exactMatch am:Process .
 
 spec:Function a skos:Concept ;
     skos:prefLabel "Function"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:Function ;
     skos:exactMatch am:Function .
 
 spec:Event a skos:Concept ;
     skos:prefLabel "Event"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:Event ;
     skos:exactMatch am:Event .
 
 spec:Collaboration a skos:Concept ;
     skos:prefLabel "Collaboration"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:Collaboration ;
     skos:exactMatch am:Collaboration .
 
 spec:Role a skos:Concept ;
     skos:prefLabel "Role"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
+    skos:exactMatch jw:Role ;
     skos:exactMatch am:Role .
 
 
@@ -592,21 +621,25 @@ spec:Role a skos:Concept ;
 spec:StructuralRelationship a skos:Concept ;
     skos:prefLabel "Structural Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:StructuralRelationship ;
     skos:closeMatch am:structuralRelationship .
 
 spec:DependencyRelationship a skos:Concept ;
     skos:prefLabel "Dependency Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:DependencyRelationship ;
     skos:closeMatch am:dependencyRelationship .
 
 spec:DynamicRelationship a skos:Concept ;
     skos:prefLabel "Dynamic Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:DynamicRelationship ;
     skos:closeMatch am:dynamicRelationship .
 
 spec:OtherRelationship a skos:Concept ;
     skos:prefLabel "Other Relationship"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:OtherRelationship ;
     skos:closeMatch am:otherRelationship .
 
 # Relationship types
@@ -676,11 +709,13 @@ spec:Junction a skos:Concept ;
 spec:AndJunction a skos:Concept ;
     skos:prefLabel "And Junction"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:AndJunction ;
     skos:editorialNote "am: has no class for this; it uses the am:junctionType value. Needs a conditional mapping (#6)."@en .
 
 spec:OrJunction a skos:Concept ;
     skos:prefLabel "Or Junction"@en ;
     skos:inScheme spec:ArchiMate32 ;
+    skos:exactMatch jw:OrJunction ;
     skos:editorialNote "am: has no class for this; it uses the am:junctionType value. Needs a conditional mapping (#6)."@en .
 
 
