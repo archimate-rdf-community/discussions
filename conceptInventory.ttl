@@ -190,9 +190,10 @@ spec:ExternalBehaviorElement a skos:Concept ;
     skos:prefLabel "External Behavior Element"@en ;
     skos:altLabel "Service"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
-    skos:exactMatch jw:ExternalBehaviorElement ;
-    skos:exactMatch am:ExternalBehavior , am:Service ;
-    skos:editorialNote "Called a service in 3.2, and the Service element in 4.0. am: declares am:Service and am:ExternalBehavior equivalent."@en .
+    skos:exactMatch am:ExternalBehavior , am:Service , jw:Service ;
+    skos:closeMatch jw:ExternalBehaviorElement ;
+    skos:editorialNote "Called a service in 3.2, and the Service element in 4.0. am: declares am:Service and am:ExternalBehavior equivalent."@en ;
+    skos:editorialNote "In jw:, jw:Service is the concrete element type and jw:ExternalBehaviorElement an abstract category that no instance carries; instance data translated into jw: uses jw:Service."@en .
 
 spec:CollectiveBehaviorElement a skos:Concept ;
     skos:prefLabel "Collective Behavior Element"@en ;
