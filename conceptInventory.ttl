@@ -709,6 +709,10 @@ spec:Location a skos:Concept ;
 # status changes (abstract in 3.2, concrete in 4.0). am: declares each as an
 # abstract class above the 3.2 layer elements under the same name.
 #
+# km3: maps to them as closeMatch, km4: as exactMatch: the km3: classes are
+# abstract, the km4: ones the element types, and Linked.Archi's own mapping
+# from 3.2 to 4.0 holds each pair a close match, not an exact one.
+#
 # Service, Interface and Interaction are not repeated here: they are the
 # alternative labels of the External Behavior Element, External Active
 # Structure Element and Collective Behavior Element above.
@@ -718,28 +722,36 @@ spec:Process a skos:Concept ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Process ;
     skos:exactMatch am:Process ;
-    skos:exactMatch km3:Process , km4:Process .
+    skos:closeMatch km3:Process ;
+    skos:exactMatch km4:Process ;
+    skos:editorialNote "In Linked.Archi, km3:Process is an abstract class above its business, application and technology processes, which no instance carries directly, and km4:Process is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
 
 spec:Function a skos:Concept ;
     skos:prefLabel "Function"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Function ;
     skos:exactMatch am:Function ;
-    skos:exactMatch km3:Function , km4:Function .
+    skos:closeMatch km3:Function ;
+    skos:exactMatch km4:Function ;
+    skos:editorialNote "In Linked.Archi, km3:Function is an abstract class above its business, application and technology functions, which no instance carries directly, and km4:Function is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
 
 spec:Event a skos:Concept ;
     skos:prefLabel "Event"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Event ;
     skos:exactMatch am:Event ;
-    skos:exactMatch km3:Event , km4:Event .
+    skos:closeMatch km3:Event ;
+    skos:exactMatch km4:Event ;
+    skos:editorialNote "In Linked.Archi, km3:Event is an abstract class above its business, application, technology and implementation events, which no instance carries directly, and km4:Event is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
 
 spec:Collaboration a skos:Concept ;
     skos:prefLabel "Collaboration"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Collaboration ;
     skos:exactMatch am:Collaboration ;
-    skos:exactMatch km3:Collaboration , km4:Collaboration .
+    skos:closeMatch km3:Collaboration ;
+    skos:exactMatch km4:Collaboration ;
+    skos:editorialNote "In Linked.Archi, km3:Collaboration is an abstract class above its business, application and technology collaborations, which no instance carries directly, and km4:Collaboration is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
 
 spec:Role a skos:Concept ;
     skos:prefLabel "Role"@en ;
