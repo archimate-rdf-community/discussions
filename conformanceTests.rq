@@ -5,16 +5,18 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # (in the versions that ontology covers) that have no SKOS mapping into its
 # namespace. An empty result means full coverage; every row returned is a gap.
 #
-# To add an ontology or a version, add a row to VALUES. ?ns2 is an optional
-# second namespace (Linked.Archi keeps notation-neutral concepts in its core).
+# To add an ontology or a version, add a row to VALUES. ?ns2 and ?ns3 are
+# optional further namespaces: Linked.Archi keeps notation-neutral concepts in
+# its core, and the concepts that classify its element and relationship types
+# (layers, aspects, relationship categories) in a taxonomy per version.
 
 SELECT ?ontology ?scheme ?specConcept WHERE {
-  VALUES (?ontology ?ns ?ns2 ?scheme) {
-    ("archimate_ontology" "https://purl.org/archimate#"                UNDEF                                spec:ArchiMate32)
-    ("archimate-rdf"      "https://w3id.org/archimate#"                UNDEF                                spec:ArchiMate32)
-    ("archimate-rdf"      "https://w3id.org/archimate#"                UNDEF                                spec:ArchiMate40)
-    ("Linked.Archi 3"     "https://meta.linked.archi/archimate3/onto#" "https://meta.linked.archi/core#"   spec:ArchiMate32)
-    ("Linked.Archi 4"     "https://meta.linked.archi/archimate4/onto#" "https://meta.linked.archi/core#"   spec:ArchiMate40)
+  VALUES (?ontology ?ns ?ns2 ?ns3 ?scheme) {
+    ("archimate_ontology" "https://purl.org/archimate#"                UNDEF                             UNDEF                                       spec:ArchiMate32)
+    ("archimate-rdf"      "https://w3id.org/archimate#"                UNDEF                             UNDEF                                       spec:ArchiMate32)
+    ("archimate-rdf"      "https://w3id.org/archimate#"                UNDEF                             UNDEF                                       spec:ArchiMate40)
+    ("Linked.Archi 3"     "https://meta.linked.archi/archimate3/onto#" "https://meta.linked.archi/core#" "https://meta.linked.archi/archimate3/tax#" spec:ArchiMate32)
+    ("Linked.Archi 4"     "https://meta.linked.archi/archimate4/onto#" "https://meta.linked.archi/core#" "https://meta.linked.archi/archimate4/tax#" spec:ArchiMate40)
   }
 
   ?specConcept a skos:Concept ;
@@ -22,7 +24,9 @@ SELECT ?ontology ?scheme ?specConcept WHERE {
 
   FILTER NOT EXISTS {
     ?specConcept skos:exactMatch|skos:closeMatch|skos:broadMatch|skos:narrowMatch ?mapped .
-    FILTER(STRSTARTS(STR(?mapped), ?ns) || (BOUND(?ns2) && STRSTARTS(STR(?mapped), ?ns2)))
+    FILTER(STRSTARTS(STR(?mapped), ?ns)
+           || (BOUND(?ns2) && STRSTARTS(STR(?mapped), ?ns2))
+           || (BOUND(?ns3) && STRSTARTS(STR(?mapped), ?ns3)))
   }
 }
 ORDER BY ?ontology ?scheme ?specConcept
