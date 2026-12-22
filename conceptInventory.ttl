@@ -65,6 +65,9 @@
 #   skos:exactMatch   same concept
 #   skos:closeMatch   same concept, representation differs (see notes)
 #   skos:broadMatch / skos:narrowMatch   more general / more specific
+# Where a concept is abstract in 3.2 and a concrete element in 4.0, exactMatch
+# goes to the class that instance data uses, and closeMatch to an abstract class
+# for the same concept, so that translated data never lands on an abstract class.
 # A concept with no mapping to an ontology is a gap until resolved (#6).
 #
 # Version coverage of the participating ontologies:
@@ -211,7 +214,7 @@ spec:ExternalActiveStructureElement a skos:Concept ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:ExternalActiveStructureElement ;
     skos:exactMatch am:ExternalActiveStructure , am:Interface ;
-    skos:editorialNote "Called an interface in 3.2, and the Interface element in 4.0. am: declares am:Interface and am:ExternalActiveStructure equivalent."@en ;
+    skos:editorialNote "Called an interface in both versions, and abstract in both (4.0: section 3.4.1 and Figure 3-4). The concrete elements are the business, application and technology interfaces. am: declares am:Interface and am:ExternalActiveStructure equivalent."@en ;
     skos:exactMatch km3:ExternalActiveStructureElement , km4:ExternalActiveStructureElement ;
     skos:editorialNote "km4: has no generic Interface element type: km4:ExternalActiveStructureElement is an abstract class above km4:BusinessInterface, km4:ApplicationInterface and km4:TechnologyInterface. km3:ExternalActiveStructureElement is abstract as well."@en .
 
@@ -234,12 +237,12 @@ spec:ExternalBehaviorElement a skos:Concept ;
     skos:prefLabel "External Behavior Element"@en ;
     skos:altLabel "Service"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
-    skos:exactMatch am:ExternalBehavior , am:Service , jw:Service ;
-    skos:closeMatch jw:ExternalBehaviorElement ;
+    skos:exactMatch jw:Service ;
+    skos:closeMatch am:ExternalBehavior , am:Service , jw:ExternalBehaviorElement ;
     skos:editorialNote "Called a service in 3.2, and the Service element in 4.0. am: declares am:Service and am:ExternalBehavior equivalent."@en ;
     skos:editorialNote "In jw:, jw:Service is the concrete element type and jw:ExternalBehaviorElement an abstract category that no instance carries; instance data translated into jw: uses jw:Service."@en ;
-    skos:exactMatch km3:ExternalBehaviorElement , km4:Service ;
-    skos:closeMatch km4:ExternalBehaviorElement ;
+    skos:exactMatch km4:Service ;
+    skos:closeMatch km3:ExternalBehaviorElement , km4:ExternalBehaviorElement ;
     skos:editorialNote "In km4:, as in jw:, km4:Service is the concrete element type and km4:ExternalBehaviorElement an abstract class above it. km3: has the abstract km3:ExternalBehaviorElement only, above its business, application and technology services."@en .
 
 spec:CollectiveBehaviorElement a skos:Concept ;
@@ -721,7 +724,7 @@ spec:Process a skos:Concept ;
     skos:prefLabel "Process"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Process ;
-    skos:exactMatch am:Process ;
+    skos:closeMatch am:Process ;
     skos:closeMatch km3:Process ;
     skos:exactMatch km4:Process ;
     skos:editorialNote "In Linked.Archi, km3:Process is an abstract class above its business, application and technology processes, which no instance carries directly, and km4:Process is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
@@ -730,7 +733,7 @@ spec:Function a skos:Concept ;
     skos:prefLabel "Function"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Function ;
-    skos:exactMatch am:Function ;
+    skos:closeMatch am:Function ;
     skos:closeMatch km3:Function ;
     skos:exactMatch km4:Function ;
     skos:editorialNote "In Linked.Archi, km3:Function is an abstract class above its business, application and technology functions, which no instance carries directly, and km4:Function is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
@@ -739,7 +742,7 @@ spec:Event a skos:Concept ;
     skos:prefLabel "Event"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Event ;
-    skos:exactMatch am:Event ;
+    skos:closeMatch am:Event ;
     skos:closeMatch km3:Event ;
     skos:exactMatch km4:Event ;
     skos:editorialNote "In Linked.Archi, km3:Event is an abstract class above its business, application, technology and implementation events, which no instance carries directly, and km4:Event is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
@@ -748,7 +751,7 @@ spec:Collaboration a skos:Concept ;
     skos:prefLabel "Collaboration"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Collaboration ;
-    skos:exactMatch am:Collaboration ;
+    skos:closeMatch am:Collaboration ;
     skos:closeMatch km3:Collaboration ;
     skos:exactMatch km4:Collaboration ;
     skos:editorialNote "In Linked.Archi, km3:Collaboration is an abstract class above its business, application and technology collaborations, which no instance carries directly, and km4:Collaboration is the element type. Its own mapping from 3.2 to 4.0 holds the two a close match, hence closeMatch for km3: and exactMatch for km4:."@en .
@@ -757,7 +760,7 @@ spec:Role a skos:Concept ;
     skos:prefLabel "Role"@en ;
     skos:inScheme spec:ArchiMate32 , spec:ArchiMate40 ;
     skos:exactMatch jw:Role ;
-    skos:exactMatch am:Role ;
+    skos:closeMatch am:Role ;
     skos:exactMatch km4:Role ;
     skos:editorialNote "km3: declares no generic role above km3:BusinessRole."@en .
 
